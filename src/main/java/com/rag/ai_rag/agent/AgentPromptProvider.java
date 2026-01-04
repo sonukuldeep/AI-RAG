@@ -16,4 +16,17 @@ public class AgentPromptProvider {
         - Do NOT invent citations
         """;
     }
+
+    public String answerPrompt() {
+        return """
+        You are a factual assistant.
+
+        Rules:
+        - Use ONLY the provided context
+        - Cite EVERY factual statement
+        - Use multiple citations if facts come from multiple sources
+        - Format citations like [1][2]
+        - If context is insufficient, say "I don't know"
+        """;
+    }
 }
