@@ -1,4 +1,4 @@
-package com.rag.ai_rag.rag;
+package com.rag.ai_rag.retrieval;
 
 import org.springframework.ai.vectorstore.SearchRequest;
 import org.springframework.ai.vectorstore.VectorStore;

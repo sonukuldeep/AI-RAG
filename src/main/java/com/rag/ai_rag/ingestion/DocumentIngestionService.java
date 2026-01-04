@@ -23,7 +23,7 @@ public class DocumentIngestionService implements CommandLineRunner {
 
     private static final Logger log = Logger.getLogger(String.valueOf(DocumentIngestionService.class));
 
-    @Value("classpath:/pdf/TheMonkeyPaw.pdf")
+    @Value("classpath:/pdf/The-Murders-in-the-Rue-Morgue-by-Edgar-Allan-Poe-PDF-Book.pdf")
     private Resource resource;
     private final VectorStore vectorStore;
 

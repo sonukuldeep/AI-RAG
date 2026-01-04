@@ -1,7 +1,8 @@
 package com.rag.ai_rag.agent;
 
-import com.rag.ai_rag.rag.RagContextBuilder;
-import com.rag.ai_rag.rag.RagRetriever;
+import com.rag.ai_rag.context.RagContextBuilder;
+import com.rag.ai_rag.prompt.AgentPromptProvider;
+import com.rag.ai_rag.retrieval.RagRetriever;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.ollama.OllamaChatModel;
 import org.springframework.stereotype.Service;
@@ -12,7 +13,7 @@ import java.util.logging.Logger;
 public class AgentChatService {
 
     private static final Logger log = Logger.getLogger(AgentChatService.class.getName());
-
+    private final AgentMetrics metrics;
     private final ChatClient chatClient;
     private final RoutingAgent routingAgent;
     private final RagRetriever retriever;
@@ -20,12 +21,13 @@ public class AgentChatService {
     private final AgentPromptProvider promptProvider;
 
     public AgentChatService(
-            OllamaChatModel model,
+            AgentMetrics metrics, OllamaChatModel model,
             RoutingAgent routingAgent,
             RagRetriever retriever,
             RagContextBuilder contextBuilder,
             AgentPromptProvider promptProvider
     ) {
+        this.metrics = metrics;
         this.chatClient = ChatClient.builder(model).build();
         this.routingAgent = routingAgent;
         this.retriever = retriever;
@@ -35,14 +37,14 @@ public class AgentChatService {
 
     public String chat(String message) {
 
-        log.info("👤 User message: " + message);
+        metrics.userQuery(message);
 
         if (routingAgent.shouldUseRag(message)) {
-            log.info("➡️ Executing RAG flow");
+            metrics.ragExecuted();
             return ragFlow(message);
         }
 
-        log.info("➡️ Executing DIRECT flow");
+        metrics.directExecuted();
         return directFlow(message);
     }
 
@@ -71,7 +73,7 @@ public class AgentChatService {
     private String directFlow(String message) {
         return chatClient
                 .prompt()
-                .system(promptProvider.systemPrompt())
+                .system(promptProvider.directPrompt())
                 .user(message)
                 .call()
                 .content();

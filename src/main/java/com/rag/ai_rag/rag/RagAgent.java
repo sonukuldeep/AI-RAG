@@ -1,8 +1,10 @@
 package com.rag.ai_rag.rag;
 
-import com.rag.ai_rag.agent.AgentPromptProvider;
-import com.rag.ai_rag.agent.AnswerValidator;
-import com.rag.ai_rag.agent.QueryRewriter;
+import com.rag.ai_rag.prompt.AgentPromptProvider;
+import com.rag.ai_rag.validation.AnswerValidator;
+import com.rag.ai_rag.rewrite.QueryRewriter;
+import com.rag.ai_rag.context.RagContextBuilder;
+import com.rag.ai_rag.retrieval.RagRetriever;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.ollama.OllamaChatModel;
 import org.springframework.stereotype.Service;
@@ -48,7 +50,7 @@ public class RagAgent {
         }
 
         // Step 4: Retry with rewritten query
-        String refinedQuery = rewriter.rewrite(question);
+        String refinedQuery = rewriter.rewriteIfNeeded(question);
 
         docs = retriever.retrieve(refinedQuery);
         context = contextBuilder.build(docs);

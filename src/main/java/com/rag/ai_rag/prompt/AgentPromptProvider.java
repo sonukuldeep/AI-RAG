@@ -1,4 +1,4 @@
-package com.rag.ai_rag.agent;
+package com.rag.ai_rag.prompt;
 
 import org.springframework.stereotype.Component;
 
@@ -27,6 +27,18 @@ public class AgentPromptProvider {
         - Use multiple citations if facts come from multiple sources
         - Format citations like [1][2]
         - If context is insufficient, say "I don't know"
+        """;
+    }
+
+    public String directPrompt() {
+        return """
+        You are a general knowledge assistant.
+
+        Rules:
+        - Answer using well-known factual knowledge
+        - Do NOT invent facts, books, or people
+        - If unsure, say "I don't know"
+        - No citations required
         """;
     }
 }

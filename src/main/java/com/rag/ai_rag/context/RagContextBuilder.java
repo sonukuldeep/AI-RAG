@@ -1,4 +1,4 @@
-package com.rag.ai_rag.rag;
+package com.rag.ai_rag.context;
 
 import org.springframework.ai.document.Document;
 import org.springframework.stereotype.Component;

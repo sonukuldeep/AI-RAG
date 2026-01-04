@@ -10,7 +10,7 @@ import java.util.logging.Logger;
 public class RoutingAgent {
 
     private static final Logger log = Logger.getLogger(RoutingAgent.class.getName());
-
+    private final AgentMetrics metrics;
     private static final String ROUTER_PROMPT = """
         You are an AI routing agent.
 
@@ -23,7 +23,8 @@ public class RoutingAgent {
 
     private final ChatClient chatClient;
 
-    public RoutingAgent(OllamaChatModel model) {
+    public RoutingAgent(AgentMetrics metrics, OllamaChatModel model) {
+        this.metrics = metrics;
         this.chatClient = ChatClient.builder(model).build();
     }
 
@@ -36,7 +37,7 @@ public class RoutingAgent {
                 .content()
                 .trim();
 
-        log.info("🧠 Routing decision = " + decision);
+        metrics.routeDecision(decision);
         return "RAG".equalsIgnoreCase(decision);
     }
 }
