@@ -11,8 +11,14 @@ public class RagContextBuilder {
 
     public String build(List<Document> docs) {
         return docs.stream()
-                .map(Document::getText)
+                .map(doc -> """
+                    %s %s
+                    """.formatted(
+                        doc.getMetadata().get("citation"),
+                        doc.getText()
+                ))
                 .collect(Collectors.joining("\n\n"));
     }
 }
+
 

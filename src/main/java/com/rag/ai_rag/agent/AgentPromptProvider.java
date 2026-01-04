@@ -7,13 +7,13 @@ public class AgentPromptProvider {
 
     public String systemPrompt() {
         return """
-        You are a helpful AI assistant.
+        You are a factual AI assistant.
 
         Rules:
-        - Use ONLY the provided context when answering.
-        - If the answer is not in the context, say "I don't know".
-        - Do not hallucinate.
-        - Be concise and factual.
+        - Answer ONLY using the provided context
+        - Cite facts using citation IDs like [1], [2]
+        - If unsure, say "I don't know"
+        - Do NOT invent citations
         """;
     }
 }

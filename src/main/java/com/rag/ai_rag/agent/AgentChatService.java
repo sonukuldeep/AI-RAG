@@ -47,6 +47,7 @@ public class AgentChatService {
     }
 
     private String ragFlow(String message) {
+
         var docs = retriever.retrieve(message);
         var context = contextBuilder.build(docs);
 
@@ -54,15 +55,18 @@ public class AgentChatService {
                 .prompt()
                 .system(promptProvider.systemPrompt())
                 .user("""
-                    Context:
-                    %s
+                Context:
+                %s
 
-                    Question:
-                    %s
-                    """.formatted(context, message))
+                Question:
+                %s
+
+                Answer with citations.
+                """.formatted(context, message))
                 .call()
                 .content();
     }
+
 
     private String directFlow(String message) {
         return chatClient
